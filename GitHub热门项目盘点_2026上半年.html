@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026上半年 GitHub 热门项目盘点</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: #0d1117;
+    color: #c9d1d9;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  .hero {
+    text-align: center;
+    padding: 60px 24px 48px;
+    background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+    border-bottom: 1px solid #30363d;
+    border-radius: 0 0 24px 24px;
+    margin-bottom: 48px;
+  }
+  .hero h1 {
+    font-size: 2.4em;
+    background: linear-gradient(135deg, #58a6ff, #f778ba);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .hero .subtitle { font-size: 1.1em; color: #8b949e; margin-bottom: 8px; }
+  .hero .meta { font-size: 0.85em; color: #6e7681; }
+  .hero .meta span { margin: 0 8px; }
+
+  /* Trend badges */
+  .trends {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .trend-badge {
+    background: #1c2333;
+    border: 1px solid #30363d;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 0.88em;
+    color: #b1bac4;
+    transition: all 0.2s;
+  }
+  .trend-badge:hover {
+    border-color: #58a6ff;
+    color: #58a6ff;
+    transform: translateY(-2px);
+  }
+  .trend-badge .icon { margin-right: 6px; }
+
+  /* Section title */
+  .section-title {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin: 48px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #30363d;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .num {
+    background: linear-gradient(135deg, #58a6ff, #f778ba);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 0.8em;
+  }
+
+  /* Category intro */
+  .cat-intro {
+    color: #8b949e;
+    font-size: 0.95em;
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background: #161b22;
+    border-radius: 12px;
+    border-left: 3px solid #58a6ff;
+  }
+
+  /* Project card */
+  .project-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 16px 0 0 16px;
+    transition: width 0.25s;
+  }
+  .project-card:hover {
+    border-color: #484f58;
+    transform: translateX(4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .project-card:hover::before { width: 6px; }
+
+  /* Category colors */
+  .cat-agent::before { background: linear-gradient(180deg, #58a6ff, #1f6feb); }
+  .cat-coding::before { background: linear-gradient(180deg, #f778ba, #db61a2); }
+  .cat-skills::before { background: linear-gradient(180deg, #56d364, #2ea043); }
+  .cat-infra::before { background: linear-gradient(180deg, #d29922, #e3b341); }
+  .cat-content::before { background: linear-gradient(180deg, #f0883e, #db6d28); }
+  .cat-vertical::before { background: linear-gradient(180deg, #a371f7, #8957e5); }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .project-name {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #e6edf3;
+  }
+  .project-name a {
+    color: #58a6ff;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .project-name a:hover { text-decoration: underline; }
+  .project-stars {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+  .star-count {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 4px 12px;
+    color: #e3b341;
+    font-weight: 600;
+  }
+  .star-growth {
+    background: #0d2818;
+    border: 1px solid #238636;
+    border-radius: 12px;
+    padding: 4px 10px;
+    color: #56d364;
+    font-size: 0.9em;
+  }
+  .project-tag {
+    display: inline-block;
+    font-size: 0.75em;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-right: 6px;
+    margin-top: 4px;
+  }
+  .tag-agent { background: #0d2d5e; color: #58a6ff; }
+  .tag-coding { background: #3d0d3d; color: #f778ba; }
+  .tag-skills { background: #0d2818; color: #56d364; }
+  .tag-infra { background: #3d2e0d; color: #e3b341; }
+  .tag-content { background: #3d200d; color: #f0883e; }
+  .tag-vertical { background: #2a0d3d; color: #a371f7; }
+
+  .project-desc {
+    color: #b1bac4;
+    font-size: 0.95em;
+    margin: 10px 0;
+  }
+  .project-desc strong { color: #e6edf3; }
+
+  .project-features {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .project-features li {
+    font-size: 0.85em;
+    color: #8b949e;
+    padding: 3px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .project-features li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #58a6ff;
+  }
+  .project-suitable {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #21262d;
+    font-size: 0.83em;
+    color: #6e7681;
+  }
+  .project-suitable strong { color: #d29922; }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .timeline-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.2s;
+  }
+  .timeline-card:hover {
+    border-color: #58a6ff;
+    transform: translateY(-3px);
+  }
+  .timeline-month {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #58a6ff;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #21262d;
+  }
+  .timeline-card ul {
+    list-style: none;
+  }
+  .timeline-card li {
+    font-size: 0.85em;
+    padding: 4px 0;
+    color: #b1bac4;
+    border-bottom: 1px solid rgba(48,54,61,0.4);
+  }
+  .timeline-card li:last-child { border-bottom: none; }
+  .timeline-card li .ts { color: #e3b341; font-weight: 600; }
+  .timeline-card li .tn { color: #e6edf3; }
+
+  /* Summary stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .stat-box {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 2em;
+    font-weight: 800;
+    background: linear-gradient(135deg, #58a6ff, #f778ba);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-box .label {
+    font-size: 0.85em;
+    color: #8b949e;
+    margin-top: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: #6e7681;
+    font-size: 0.85em;
+    border-top: 1px solid #21262d;
+    margin-top: 48px;
+  }
+  .footer a { color: #58a6ff; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  /* Top picks highlight */
+  .top-pick {
+    border-color: #f78166 !important;
+    background: linear-gradient(135deg, #161b22, #1a1015);
+  }
+  .top-pick::after {
+    content: 'TOP';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.65em;
+    background: linear-gradient(135deg, #f78166, #db6d28);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.6em; }
+    .project-header { flex-direction: column; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>2026 上半年 GitHub 热门项目盘点</h1>
+  <p class="subtitle">2026年1月 — 7月 · 按技术方向分类整理</p>
+  <p class="meta">
+    <span>数据来源：GitHub Trending 月榜 + 多家技术媒体盘点</span>
+  </p>
+  <div class="trends">
+    <span class="trend-badge"><span class="icon">🤖</span>Agent 生态爆发</span>
+    <span class="trend-badge"><span class="icon">⚡</span>编码智能体工程化</span>
+    <span class="trend-badge"><span class="icon">🧠</span>Skills 技能资产化</span>
+    <span class="trend-badge"><span class="icon">💾</span>上下文与记忆管理</span>
+    <span class="trend-badge"><span class="icon">🎬</span>AI 视频/内容自动化</span>
+    <span class="trend-badge"><span class="icon">🏗️</span>高性能基础设施</span>
+    <span class="trend-badge"><span class="icon">🔒</span>本地化/隐私优先</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="num">50+</div>
+      <div class="label">精选热门项目</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">6</div>
+      <div class="label">覆盖月份</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">6</div>
+      <div class="label">技术方向分类</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">120K+</div>
+      <div class="label">最高单项目 Star</div>
+    </div>
+  </div>
+
+  <!-- Month Timeline Overview -->
+  <h2 class="section-title"><span class="num">01</span> 月度热门速览</h2>
+  <p class="cat-intro">按月排列每月进入 Top10 榜单的代表性项目，帮助快速了解热度演进。</p>
+
+  <div class="timeline">
+    <div class="timeline-card">
+      <div class="timeline-month">3月 March</div>
+      <ul>
+        <li><span class="ts">120K</span> <span class="tn">everything-claude-code</span></li>
+        <li><span class="ts">46K</span> <span class="tn">MiroFish 群体智能引擎</span></li>
+        <li><span class="ts">45K</span> <span class="tn">worldmonitor 全球情报</span></li>
+        <li><span class="ts">44K</span> <span class="tn">RuView WiFi感知</span></li>
+        <li><span class="ts">44K</span> <span class="tn">learn-claude-code</span></li>
+        <li><span class="ts">44K</span> <span class="tn">OpenCode 终端AI</span></li>
+        <li><span class="ts">37K</span> <span class="tn">AIRI 虚拟伙伴</span></li>
+        <li><span class="ts">26K</span> <span class="tn">Lightpanda 无头浏览器</span></li>
+        <li><span class="ts">20K</span> <span class="tn">OpenViking 上下文DB</span></li>
+        <li><span class="ts">19K</span> <span class="tn">Chatterbox / CosyVoice</span></li>
+      </ul>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-month">4月 April</div>
+      <ul>
+        <li><span class="ts">129K</span> <span class="tn">hermes-agent 自进化Agent</span></li>
+        <li><span class="ts">120K</span> <span class="tn">markitdown 微软文档转换</span></li>
+        <li><span class="ts">106K</span> <span class="tn">andrej-karpathy-skills</span></li>
+        <li><span class="ts">71K</span> <span class="tn">claude-mem 持久记忆</span></li>
+        <li><span class="ts">54K</span> <span class="tn">mattpocock/skills</span></li>
+        <li><span class="ts">40K</span> <span class="tn">rtk Token优化CLI</span></li>
+        <li><span class="ts">24K</span> <span class="tn">multica 多Agent平台</span></li>
+        <li><span class="ts">23K</span> <span class="tn">DeepTutor 学习助手</span></li>
+        <li><span class="ts">23K</span> <span class="tn">Kronos 金融时序模型</span></li>
+        <li><span class="ts">21K</span> <span class="tn">Archon Harness构建器</span></li>
+      </ul>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-month">5月 May</div>
+      <ul>
+        <li><span class="ts">113K</span> <span class="tn">skills (+65K) 工程技能库</span></li>
+        <li><span class="ts">75K</span> <span class="tn">MoneyPrinterTurbo</span></li>
+        <li><span class="ts">57K</span> <span class="tn">ruflo 多Agent编排</span></li>
+        <li><span class="ts">48K</span> <span class="tn">Understand-Anything</span></li>
+        <li><span class="ts">36K</span> <span class="tn">codegraph 代码图谱</span></li>
+        <li><span class="ts">29K</span> <span class="tn">financial-services 金融插件</span></li>
+        <li><span class="ts">26K</span> <span class="tn">ai-engineering-from-scratch</span></li>
+        <li><span class="ts">25K</span> <span class="tn">academic-research-skills</span></li>
+        <li><span class="ts">21K</span> <span class="tn">Pixelle-Video 短视频引擎</span></li>
+        <li><span class="ts">20K</span> <span class="tn">agentmemory 持久记忆</span></li>
+      </ul>
+    </div>
+
+    <div class="timeline-card">
+      <div class="timeline-month">6月 June</div>
+      <ul>
+        <li><span class="ts">61K</span> <span class="tn">OpenCut 开源剪辑</span></li>
+        <li><span class="ts">55K</span> <span class="tn">taste-skill AI品味</span></li>
+        <li><span class="ts">49K</span> <span class="tn">Agent-Reach 全网接入</span></li>
+        <li><span class="ts">46K</span> <span class="tn">supervision CV工具库</span></li>
+        <li><span class="ts">46K</span> <span class="tn">apple/container Mac容器</span></li>
+        <li><span class="ts">31K</span> <span class="tn">OpenMontage 视频制片</span></li>
+        <li><span class="ts">24K</span> <span class="tn">codebase-memory-mcp</span></li>
+        <li><span class="ts">22K</span> <span class="tn">pm-skills PM技能市场</span></li>
+        <li><span class="ts">11K</span> <span class="tn">orca Agent舰队管理</span></li>
+        <li><span class="ts">10K</span> <span class="tn">herdr Agent终端复用</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Category 1: AI Agent -->
+  <h2 class="section-title"><span class="num">02</span> 🤖 AI Agent 与智能体平台</h2>
+  <p class="cat-intro">2026年最大的主题：AI 从「能聊天」进化到「能执行任务」。Agent 生态从单点工具走向完整系统——持久记忆、多智能体协作、可视化编排全面开花。</p>
+
+  <div class="project-card cat-agent top-pick">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/NousResearch/hermes-agent" target="_blank">hermes-agent</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 129K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-agent">通用智能体</span>
+      <span class="project-tag tag-agent">长期记忆</span>
+      <span class="project-tag tag-agent">全渠道接入</span>
+    </div>
+    <p class="project-desc"><strong>NousResearch</strong> 出品的成长型智能体，强调在真实工作流中持续扩展能力（插件、工具、MCP），而非「一次性 mega prompt」。</p>
+    <ul class="project-features">
+      <li>自进化技能闭环：从复杂任务中自动生成 Skill，使用中持续改进</li>
+      <li>跨会话记忆与检索：持久记忆 + FTS5 历史搜索 + LLM 摘要</li>
+      <li>全渠道 Gateway：Telegram、Discord、Slack、WhatsApp、Signal、邮件</li>
+      <li>终端 TUI + 定时自动化（Cron）+ 子智能体并行工作流</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>要把「个人脚本级 Agent」升级成可维护服务或内部平台的团队</div>
+  </div>
+
+  <div class="project-card cat-agent">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/666ghj/MiroFish" target="_blank">MiroFish</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 46K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-agent">群体智能</span>
+      <span class="project-tag tag-agent">仿真推演</span>
+      <span class="project-tag tag-agent">国产开源</span>
+    </div>
+    <p class="project-desc">基于多智能体与仿真的<strong>群体智能引擎</strong>：从现实种子（新闻、报告、小说等）构建平行数字世界，大量具备人格、记忆与行为逻辑的智能体在其中交互演化。</p>
+    <ul class="project-features">
+      <li>多 Agent 社会演化 + ReportAgent 报告生成</li>
+      <li>GraphRAG + 时序记忆 + 双平台并行模拟</li>
+      <li>可交互世界：与模拟角色或报告 Agent 对话</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>决策预演、舆情与叙事推演、复杂系统行为探索的团队与研究者</div>
+  </div>
+
+  <div class="project-card cat-agent">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/ruvnet/ruflo" target="_blank">ruflo</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 57K+</span>
+        <span class="star-growth">5月 +23K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-agent">多智能体编排</span>
+      <span class="project-tag tag-agent">Claude生态</span>
+    </div>
+    <p class="project-desc">Claude 生态的多智能体编排平台：部署多智能体 Swarm、协调自治工作流、集成 RAG，与 Claude Code / Codex 原生对接。</p>
+    <ul class="project-features">
+      <li>多智能体 Swarm 并行分工、自学习群体智能</li>
+      <li>企业级架构：工作流、RAG、会话系统一体化</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>要把 Agent 从个人脚本扩到小队协作、需要看板级编排的团队</div>
+  </div>
+
+  <div class="project-card cat-agent">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/multica-ai/multica" target="_blank">multica</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 24K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-agent">多智能体协作</span>
+      <span class="project-tag tag-agent">看板派活</span>
+    </div>
+    <p class="project-desc">开源托管多智能体平台：像指派同事一样把 Issue 分给 Agent，自动领取、推进状态并回写看板。技能可沉淀为团队复用资产。</p>
+    <ul class="project-features">
+      <li>Issue 级派活 + 任务全生命周期追踪</li>
+      <li>技能复利：一次解法可沉淀为团队可复用 Skill</li>
+      <li>统一 Runtime 面板 + 多工作区隔离</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>多仓库、多角色、需要看板与分工的中小团队</div>
+  </div>
+
+  <div class="project-card cat-agent">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/stablyai/orca" target="_blank">orca</a> & <a href="https://github.com/ogulcancelik/herdr" target="_blank">herdr</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 11K / 10K</span>
+        <span class="star-growth">6月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-agent">舰队编排</span>
+      <span class="project-tag tag-agent">终端复用</span>
+    </div>
+    <p class="project-desc">6月「从单 Agent CLI → 多 Agent 并行编排」的双星：<strong>orca</strong> 是 GUI ADE（桌面+移动端），<strong>herdr</strong> 是终端原生 Multiplexer（Rust 轻量实现）。</p>
+    <div class="project-suitable"><strong>适合：</strong>同时跑多个 Claude Code/Codex 任务、需要舰队级管理的重度用户</div>
+  </div>
+
+  <!-- Category 2: AI Coding -->
+  <h2 class="section-title"><span class="num">03</span> 💻 AI 编程工具与编码智能体</h2>
+  <p class="cat-intro">AI Coding 工具爆发是 2026 年最明显的趋势。从闭源工具的平替，到 Harness 工程化体系，再到 Token 经济学优化——「让编码智能体可生产、可度量、可复现」成为核心命题。</p>
+
+  <div class="project-card cat-coding top-pick">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/microsoft/markitdown" target="_blank">markitdown</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 120K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-coding">微软出品</span>
+      <span class="project-tag tag-coding">文档转换</span>
+      <span class="project-tag tag-coding">RAG上游</span>
+    </div>
+    <p class="project-desc"><strong>微软开源</strong>：把 Office / PDF / HTML / CSV / YouTube 等各类文档统一转成干净 Markdown，是 RAG 与知识库上游的标准工具。</p>
+    <ul class="project-features">
+      <li>多格式统一转 Markdown，保留标题、列表、表格等结构</li>
+      <li>CLI + Python API，适合批处理与 CI 自动化</li>
+      <li>可选接 Azure Document Intelligence 处理复杂版式</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>构建企业知识库、法务/研报 RAG、任何「先统一成 Markdown 再喂模型」的管道</div>
+  </div>
+
+  <div class="project-card cat-coding top-pick">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/affaan-m/everything-claude-code" target="_blank">everything-claude-code</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 120K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-coding">Harness系统</span>
+      <span class="project-tag tag-coding">Token优化</span>
+      <span class="project-tag tag-coding">安全扫描</span>
+    </div>
+    <p class="project-desc">面向 Claude Code、Codex、Cowork 等 Harness 的<strong>性能与生产化体系</strong>：Token 优化、会话记忆持久化、持续学习、验证循环、并行化与子代理编排、安全扫描。</p>
+    <ul class="project-features">
+      <li>Harness-first 定位：显式定位为智能体 Harness 性能系统</li>
+      <li>全链路覆盖：Hooks、命令、规则、MCP、安全与评测</li>
+      <li>多运行时支持：Claude Code / Codex / Cursor</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>在团队内落地编码智能体、需要可审计可迭代 Harness 的工程师与架构师</div>
+  </div>
+
+  <div class="project-card cat-coding">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/rtk-ai/rtk" target="_blank">rtk</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 40K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-coding">Token优化</span>
+      <span class="project-tag tag-coding">Rust实现</span>
+      <span class="project-tag tag-coding">成本降低</span>
+    </div>
+    <p class="project-desc">Rust 单二进制 CLI 代理：通过本地代理截获/压缩/改写发往 CLI 的请求，宣称在常见开发命令上<strong>降低 60%～90% LLM Token</strong>。</p>
+    <ul class="project-features">
+      <li>100+ 命令封装：ls/grep/git/测试/lint/Docker/AWS 等</li>
+      <li>透明 Bash 钩子：rtk init 自动改写 shell 调用</li>
+      <li>rtk gain 量化：统计节省的 Token、历史曲线</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>高频使用编码智能体 CLI、希望把「省钱」做成工程指标的团队</div>
+  </div>
+
+  <div class="project-card cat-coding">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/shareAI-lab/learn-claude-code" target="_blank">learn-claude-code</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 44K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-coding">系统教程</span>
+      <span class="project-tag tag-coding">Harness设计</span>
+    </div>
+    <p class="project-desc">用长文论证：<strong>Agent 的本质是模型</strong>，开发者真正做的是 Harness——工具、知识、观测、动作接口与权限的组合。仓库以 Claude Code 为切入点，系统讲解编码智能体设计。</p>
+    <div class="project-suitable"><strong>适合：</strong>希望从「调 API」升级为「造好车」的工程师</div>
+  </div>
+
+  <div class="project-card cat-coding">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/coleam00/Archon" target="_blank">Archon</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 21K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-coding">Harness构建器</span>
+      <span class="project-tag tag-coding">YAML工作流</span>
+      <span class="project-tag tag-coding">可重复</span>
+    </div>
+    <p class="project-desc">开源 Harness Builder：通过 YAML 工作流描述，把工具调用、检查点、回滚策略产品化，追求<strong>确定性与可重复</strong>，而非完全依赖模型临场发挥。</p>
+    <ul class="project-features">
+      <li>Git Worktree 隔离 + 确定性节点混排</li>
+      <li>Web 控制台：聊天、执行监控、可视化 Workflow Builder</li>
+      <li>预置工作流库：Issue→PR、Idea→PR、多智能体 PR Review</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>要建立内部「AI 编程 SOP」、审计与复现需求的工程团队</div>
+  </div>
+
+  <div class="project-card cat-coding">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/jarrodwatts/claude-hud" target="_blank">claude-hud</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 15K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-coding">可观测性</span>
+      <span class="project-tag tag-coding">Claude Code插件</span>
+    </div>
+    <p class="project-desc">在终端内常驻显示<strong>上下文占用、工具活动、子 Agent 状态与 Todo 进度</strong>，约 300ms 刷新，避免「上下文满了才发现」。</p>
+    <div class="project-suitable"><strong>适合：</strong>长时间会话、多工具并行的重度 Claude Code 用户</div>
+  </div>
+
+  <!-- Category 3: Skills & Memory -->
+  <h2 class="section-title"><span class="num">04</span> 🧠 Skills 技能与记忆管理</h2>
+  <p class="cat-intro">Skills 品类从「工程师 defaults」爆发到审美、产品管理、学术研究等职能线；跨会话记忆成为标配。「输出质量」从模型能力问题变成了 Skill 层产品问题。</p>
+
+  <div class="project-card cat-skills top-pick">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/mattpocock/skills" target="_blank">mattpocock/skills</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 113K+</span>
+        <span class="star-growth">5月 +65K 增速第一</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-skills">工程技能库</span>
+      <span class="project-tag tag-skills">团队默认值</span>
+      <span class="project-tag tag-skills">可Fork</span>
+    </div>
+    <p class="project-desc">从真实 <code>.claude</code> 目录沉淀的工程技能库，覆盖代码审查、TDD、重构、PR 与发布等「真工程师动作」。5月单月新增 Star 破 <strong>65K</strong>，是「技能资产化」方向的标杆。</p>
+    <ul class="project-features">
+      <li>标准 Skill 结构：独立文件夹 + SKILL.md，兼容 Agent Skills 开放规范</li>
+      <li>分类技能库：engineering / productivity / personal / misc</li>
+      <li>团队可 Fork：按语言栈与分支策略改写即可复用</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>希望把 Claude Code 从「个人工具」升级为「团队流程资产」的研发负责人</div>
+  </div>
+
+  <div class="project-card cat-skills top-pick">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/forrestchang/andrej-karpathy-skills" target="_blank">andrej-karpathy-skills</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 106K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-skills">行为约束</span>
+      <span class="project-tag tag-skills">CLAUDE.md</span>
+    </div>
+    <p class="project-desc">把 Karpathy 公开演讲与长文中「模型会怎么写错代码」的观察，转写为可加载的<strong>项目级指令</strong>：减少空转、抑制过度工程、对齐审查与测试习惯。</p>
+    <div class="project-suitable"><strong>适合：</strong>所有重度 Claude Code 用户作为「基线行为约束」参考</div>
+  </div>
+
+  <div class="project-card cat-skills">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/Leonxlnx/taste-skill" target="_blank">taste-skill</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 55K+</span>
+        <span class="star-growth">6月 +24K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-skills">输出品味</span>
+      <span class="project-tag tag-skills">UI审美</span>
+    </div>
+    <p class="project-desc">给 AI 好品味的 Skill：让 AI 输出更有品味、告别「千篇一律的 AI 味 slop」。从审美、排版、文案节奏、UI 细节等维度约束模型默认行为。</p>
+    <div class="project-suitable"><strong>适合：</strong>对 AI 生成 UI、文案、设计稿「一股 AI 味」感到困扰的开发者与设计师</div>
+  </div>
+
+  <div class="project-card cat-skills">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/phuryn/pm-skills" target="_blank">pm-skills</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 22K+</span>
+        <span class="star-growth">6月 +10K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-skills">产品管理</span>
+      <span class="project-tag tag-skills">100+ Skills</span>
+    </div>
+    <p class="project-desc">PM Skills 市场：覆盖从 discovery → strategy → execution → launch → growth 的 <strong>100+ skills、commands 与 plugins</strong>。Skills 品类从 dev 走向 product。</p>
+    <div class="project-suitable"><strong>适合：</strong>产品经理、创始人、用 Claude Code 做产品规划与 GTM 的团队</div>
+  </div>
+
+  <div class="project-card cat-skills">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/thedotmack/claude-mem" target="_blank">claude-mem</a> & <a href="https://github.com/rohitg00/agentmemory" target="_blank">agentmemory</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 71K / 20K</span>
+        <span class="star-growth">4月/5月</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-skills">持久记忆</span>
+      <span class="project-tag tag-skills">跨会话</span>
+    </div>
+    <p class="project-desc">编码智能体的<strong>跨会话遗忘</strong>解决方案：自动捕获操作轨迹，用 AI 驱动压缩与检索，让「仍相关的上下文」在下次对话中自动召回。</p>
+    <ul class="project-features">
+      <li>claude-mem：Claude Code 原生插件，向量检索 + SQLite 存储</li>
+      <li>agentmemory：框架无关的持久记忆层，可插入多种 Agent 栈</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>项目周期长、强依赖「上次我们怎么改的」这类上下文的团队</div>
+  </div>
+
+  <div class="project-card cat-skills">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/Imbad0202/academic-research-skills" target="_blank">academic-research-skills</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 25K+</span>
+        <span class="star-growth">5月 +21K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-skills">学术研究</span>
+      <span class="project-tag tag-skills">论文工作流</span>
+    </div>
+    <p class="project-desc">把学术论文工作流拆成可挂载的 Skill 链：<strong>research → write → review → revise → finalize</strong>，适合长周期知识任务。</p>
+    <div class="project-suitable"><strong>适合：</strong>科研工作者、学生与需要严肃 research workflow 的内容团队</div>
+  </div>
+
+  <!-- Category 4: Infrastructure -->
+  <h2 class="section-title"><span class="num">05</span> 🏗️ 高性能基础设施与工具</h2>
+  <p class="cat-intro">Agent 需要更好的上下文、更低的运行时成本。代码图谱索引、轻量无头浏览器、高性能存储、Mac 本地容器——这些是 Agent 工作流的地基。</p>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/Lum1104/Understand-Anything" target="_blank">Understand-Anything</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 48K+</span>
+        <span class="star-growth">5月 +37K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">代码图谱</span>
+      <span class="project-tag tag-infra">项目理解</span>
+    </div>
+    <p class="project-desc">扫描任意代码仓库，将其转化为<strong>可交互、可搜索、可提问的知识图谱</strong>与 walkthrough，帮助快速理解陌生项目、做团队交接。</p>
+    <div class="project-suitable"><strong>适合：</strong>接手旧项目、理解大工程、做团队交接的开发者</div>
+  </div>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/colbymchenry/codegraph" target="_blank">codegraph</a> & <a href="https://github.com/DeusData/codebase-memory-mcp" target="_blank">codebase-memory-mcp</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 36K / 24K</span>
+        <span class="star-growth">5月/6月</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">代码索引</span>
+      <span class="project-tag tag-infra">MCP标准</span>
+      <span class="project-tag tag-infra">Token降本</span>
+    </div>
+    <p class="project-desc">把代码库预先索引成可查询的<strong>知识图谱</strong>，让编码智能体不必反复 grep/read 才能定位入口与调用链，显著减少 Token 与工具调用。</p>
+    <ul class="project-features">
+      <li>codegraph：本地预索引，100% 本地，源码不出机器</li>
+      <li>codebase-memory-mcp：MCP 原生，毫秒索引、158 语言、99% 更少 Token</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>大 monorepo、长会话、工具调用过多导致又慢又贵的团队</div>
+  </div>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/lightpanda-io/browser" target="_blank">Lightpanda</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 26K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">无头浏览器</span>
+      <span class="project-tag tag-infra">Zig实现</span>
+      <span class="project-tag tag-infra">CDP兼容</span>
+    </div>
+    <p class="project-desc">为 AI 与自动化而生的无头浏览器：<strong>Zig 从零实现</strong>，非 Chromium 分支，极低内存、极快启动，通过 CDP 与 Playwright/Puppeteer 对接。</p>
+    <div class="project-suitable"><strong>适合：</strong>需要大规模、低成本 headless 会话的爬虫、训练数据管线、AI 浏览器自动化团队</div>
+  </div>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/apple/container" target="_blank">apple/container</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 46K+</span>
+        <span class="star-growth">6月 +19K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">Apple官方</span>
+      <span class="project-tag tag-infra">Mac容器</span>
+      <span class="project-tag tag-infra">Apple Silicon</span>
+    </div>
+    <p class="project-desc"><strong>Apple 官方开源</strong>：在 Mac 上通过轻量级虚拟机创建与运行 Linux 容器，Swift 编写、针对 Apple Silicon 优化。</p>
+    <div class="project-suitable"><strong>适合：</strong>Apple Silicon Mac 开发者、需要本地 Linux 容器环境的 Agent/ML 工程师</div>
+  </div>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/koala73/worldmonitor" target="_blank">worldmonitor</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 46K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">情报仪表盘</span>
+      <span class="project-tag tag-infra">实时监控</span>
+    </div>
+    <p class="project-desc">实时全球情报仪表盘：<strong>435+ 资讯流</strong>、双地图引擎（3D 地球 + WebGL 平面）、覆盖 92 家交易所的金融雷达，支持 Ollama 等本地 AI、21 种语言、Tauri 桌面端。</p>
+    <div class="project-suitable"><strong>适合：</strong>分析师、研究员与关注全球宏观与基础设施的极客用户自建情报大屏</div>
+  </div>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/ruvnet/RuView" target="_blank">RuView</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 45K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">WiFi感知</span>
+      <span class="project-tag tag-infra">边缘AI</span>
+      <span class="project-tag tag-infra">无摄像头</span>
+    </div>
+    <p class="project-desc">利用 WiFi <strong>信道状态信息（CSI）</strong>实现实时人体姿态、生命体征与存在感知——无需摄像头像素，可穿墙、本地学习。</p>
+    <div class="project-suitable"><strong>适合：</strong>机器人、安防、医疗辅助与隐私敏感场景下的非视觉空间感知研究</div>
+  </div>
+
+  <!-- Category 5: Content & Multimodal -->
+  <h2 class="section-title"><span class="num">06</span> 🎬 AI 内容与多模态生成</h2>
+  <p class="cat-intro">AI 视频与内容自动化赛道持续火热。从 Agent 视频制片系统到开源剪辑基座，从全自动短视频引擎到语音合成 SOTA——「内容自动化」成为独立增长极。</p>
+
+  <div class="project-card cat-content top-pick">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/OpenCut-app/OpenCut" target="_blank">OpenCut</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 61K+</span>
+        <span class="star-growth">6月 +9K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-content">开源剪辑</span>
+      <span class="project-tag tag-content">CapCut替代</span>
+      <span class="project-tag tag-content">自托管</span>
+    </div>
+    <p class="project-desc">开源版「剪映/CapCut」方向的项目，总 Star 破 <strong>61K</strong>，偏传统剪辑 UX + 开源可自托管，适合作为 Agent 生成素材 downstream 的剪辑环节。</p>
+    <div class="project-suitable"><strong>适合：</strong>内容创作者、短视频团队，以及需要开源剪辑基座的 AIGC pipeline 搭建者</div>
+  </div>
+
+  <div class="project-card cat-content">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/calesthio/OpenMontage" target="_blank">OpenMontage</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 31K+</span>
+        <span class="star-growth">6月 +27K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-content">Agent制片</span>
+      <span class="project-tag tag-content">12条管线</span>
+      <span class="project-tag tag-content">500+ Skills</span>
+    </div>
+    <p class="project-desc">全球首个开源 <strong>Agent 视频制片系统</strong>：12 条 production pipelines、52 tools、500+ agent skills，覆盖从脚本、素材、剪辑到合成的 Agent 化流程。</p>
+    <div class="project-suitable"><strong>适合：</strong>要把视频生产流程 Agent 化、需要可重复 pipeline 的内容团队与 AIGC 实验者</div>
+  </div>
+
+  <div class="project-card cat-content">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank">MoneyPrinterTurbo</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 75K+</span>
+        <span class="star-growth">5月 +17K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-content">短视频自动化</span>
+      <span class="project-tag tag-content">一键生成</span>
+    </div>
+    <p class="project-desc">输入主题即可串联<strong>脚本、配音、字幕、素材与剪辑</strong>的全流程自动化，适合快速验证内容选题与批量生产短视频。</p>
+    <div class="project-suitable"><strong>适合：</strong>短视频创作者、运营团队与需要快速试错内容选题的 AIGC 实验者</div>
+  </div>
+
+  <div class="project-card cat-content">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/moeru-ai/airi" target="_blank">AIRI</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 37K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-content">虚拟伙伴</span>
+      <span class="project-tag tag-content">Live2D/VRM</span>
+      <span class="project-tag tag-content">自托管</span>
+    </div>
+    <p class="project-desc">受 Neuro-sama 启发的自托管<strong>多模态虚拟伙伴</strong>：实时语音对话、Live2D/VRM 角色动画、记忆与 RAG，可玩 Minecraft/Factorio 等游戏。</p>
+    <div class="project-suitable"><strong>适合：</strong>VTuber 技术栈爱好者、多模态 Agent 实验与私有化部署</div>
+  </div>
+
+  <div class="project-card cat-content">
+    <div class="project-header">
+      <div class="project-name">Chatterbox & <a href="https://github.com/FunAudioLLM/CosyVoice" target="_blank">CosyVoice</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 19K / 19K</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-content">TTS语音合成</span>
+      <span class="project-tag tag-content">零样本克隆</span>
+      <span class="project-tag tag-content">SOTA</span>
+    </div>
+    <p class="project-desc">两大开源 TTS 模型系列集体突破 SOTA：<strong>Chatterbox</strong>（Resemble AI）主打低延迟+多语言+高表现力；<strong>CosyVoice 3.0</strong>（FunAudioLLM）覆盖 9 语言+18 方言，150ms 低延迟流式合成。</p>
+    <div class="project-suitable"><strong>适合：</strong>构建实时语音代理、游戏配音、多语言内容本地化、有声书制作</div>
+  </div>
+
+  <!-- Category 6: Vertical / Industry -->
+  <h2 class="section-title"><span class="num">07</span> 🏦 行业垂直与教育</h2>
+  <p class="cat-intro">Agent + 垂直语料仍是独立增长极。金融插件样板、学术研究技能、Agent-Native 教育——每个垂直领域都在形成自己的 Skill 生态。</p>
+
+  <div class="project-card cat-vertical">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/anthropics/financial-services" target="_blank">financial-services</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 29K+</span>
+        <span class="star-growth">5月 +21K</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-vertical">Anthropic官方</span>
+      <span class="project-tag tag-vertical">金融行业</span>
+      <span class="project-tag tag-vertical">插件样板</span>
+    </div>
+    <p class="project-desc"><strong>Anthropic 官方开源</strong>的金融行业插件集合，展示如何把研究、合规、报告等金融工作流组织成 Claude Cowork / Claude Code 可加载的技能、命令与工具包。</p>
+    <div class="project-suitable"><strong>适合：</strong>金融团队、ToB 产品组、正在设计 Claude 插件体系的架构师</div>
+  </div>
+
+  <div class="project-card cat-vertical">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/HKUDS/DeepTutor" target="_blank">DeepTutor</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 23K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-vertical">港大出品</span>
+      <span class="project-tag tag-vertical">个性化学习</span>
+      <span class="project-tag tag-vertical">Agent-Native</span>
+    </div>
+    <p class="project-desc"><strong>香港大学数据科学实验室</strong>发布的 Agent-Native 学习助手：多 Agent 分工 + RAG + 交互式深度学习，六种模式切换且上下文不断档。</p>
+    <ul class="project-features">
+      <li>统一聊天工作区：普通对话/深度解决/测验/检索/动画/可视化</li>
+      <li>Book Engine：多智能体把材料编译为带测验、闪卡的「活书」</li>
+      <li>学习者画像 + TutorBot 独立工作区与记忆</li>
+    </ul>
+    <div class="project-suitable"><strong>适合：</strong>高校、培训机构与做「领域导师」产品的团队</div>
+  </div>
+
+  <div class="project-card cat-vertical">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/shiyu-coder/Kronos" target="_blank">Kronos</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 23K+</span>
+        <span class="star-growth">4月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-vertical">金融时序</span>
+      <span class="project-tag tag-vertical">基础模型</span>
+      <span class="project-tag tag-vertical">量化研究</span>
+    </div>
+    <p class="project-desc">将市场结构化解码为可建模的「语言」：K 线专用 Tokenizer + 自回归 Decoder Transformer，适合量化研究、时序生成与跨资产实验。</p>
+    <div class="project-suitable"><strong>适合：</strong>量化团队、金融 NLP 研究者与需要时序预训练起点的实验室</div>
+  </div>
+
+  <div class="project-card cat-vertical">
+    <div class="project-header">
+      <div class="project-name"><a href="https://github.com/volcengine/OpenViking" target="_blank">OpenViking</a></div>
+      <div class="project-stars">
+        <span class="star-count">★ 20K+</span>
+        <span class="star-growth">3月上榜</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-vertical">火山引擎</span>
+      <span class="project-tag tag-vertical">上下文数据库</span>
+    </div>
+    <p class="project-desc"><strong>火山引擎开源</strong>：面向 AI Agent 的上下文数据库——用文件系统范式统一管理记忆、资源与技能，L0/L1/L2 分层按需加载降低 Token 消耗。</p>
+    <div class="project-suitable"><strong>适合：</strong>构建长任务、多工具、需持续记忆与可观测上下文的 Agent 平台开发者</div>
+  </div>
+
+  <!-- Long-term Ecosystem -->
+  <h2 class="section-title"><span class="num">08</span> 📊 持续热门的生态基石项目</h2>
+  <p class="cat-intro">以下项目并非本月新爆发，而是长期保持高活跃度、构成了当前 AI 开发生态底座的基础设施级项目。</p>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name">Ollama · vLLM · LangChain · Dify · n8n · CrewAI · ComfyUI</div>
+      <div class="project-stars">
+        <span class="star-count">★ 长期高 Star</span>
+        <span class="star-growth">持续活跃</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">本地模型</span>
+      <span class="project-tag tag-infra">推理框架</span>
+      <span class="project-tag tag-infra">工作流</span>
+      <span class="project-tag tag-infra">多Agent协作</span>
+    </div>
+    <p class="project-desc"><strong>Ollama</strong>（本地模型部署）、<strong>vLLM</strong>（高吞吐推理框架）、<strong>LangChain</strong>（AI 开发框架）、<strong>Dify</strong>（可视化工作流+知识库）、<strong>n8n</strong>（自动化工作流）、<strong>CrewAI</strong>（多 Agent 协作框架）、<strong>ComfyUI</strong>（AI 绘图节点工作流）——这些项目构成了 2026 年 AI 开发者的日常工具栈。</p>
+    <ul class="project-features">
+      <li>本地部署越来越普及：Ollama 已成为 AI 基础设施</li>
+      <li>多 Agent 协作开始成熟：CrewAI 定义「多个 AI 分工协作」范式</li>
+      <li>可视化工作流成为标配：Dify + n8n 覆盖企业自动化场景</li>
+    </ul>
+  </div>
+
+  <div class="project-card cat-infra">
+    <div class="project-header">
+      <div class="project-name">browser-use · Gemini CLI · OpenCode</div>
+      <div class="project-stars">
+        <span class="star-count">★ 长期高活跃</span>
+        <span class="star-growth">持续热门</span>
+      </div>
+    </div>
+    <div>
+      <span class="project-tag tag-infra">浏览器自动化</span>
+      <span class="project-tag tag-infra">终端AI</span>
+      <span class="project-tag tag-infra">开源平替</span>
+    </div>
+    <p class="project-desc"><strong>browser-use</strong>（AI 控制浏览器自动完成网页任务）、<strong>Gemini CLI</strong>（Google 终端 AI 工具）、<strong>OpenCode</strong>（开源终端优先 AI 编码代理，双代理模式，Claude Code 平替）——终端与开源替代浪潮持续。</p>
+  </div>
+
+  <!-- Trends Summary -->
+  <h2 class="section-title"><span class="num">09</span> 🔮 2026上半年趋势总结</h2>
+
+  <div class="project-card cat-agent" style="border-color: #58a6ff;">
+    <div style="font-size: 1.1em; font-weight: 700; margin-bottom: 16px; color: #58a6ff;">五大核心趋势</div>
+    <ul class="project-features" style="font-size: 0.95em;">
+      <li style="margin-bottom: 12px;"><strong style="color:#e6edf3;">1. Agent 从「会写代码」到「能感知、能生产、能协作」</strong><br>Agent 不再只是聊天+写代码，而是能读全网信息（Agent-Reach）、能生产多媒体（OpenMontage）、能并行舰队协作（orca/herdr）。Agent 正在扩展到完整工作流。</li>
+      <li style="margin-bottom: 12px;"><strong style="color:#e6edf3;">2. Skills 品类爆发——从工程到审美到产品管理</strong><br>Skills 从「工程师 defaults」快速扩展到审美品味（taste-skill）、产品管理（pm-skills）、学术研究（academic-research-skills）。技能资产化成为刚需。</li>
+      <li style="margin-bottom: 12px;"><strong style="color:#e6edf3;">3. 上下文工程成为核心竞争力</strong><br>codegraph、codebase-memory-mcp、OpenViking、agentmemory 等——谁能拿到更好的上下文、更低的运行时成本，谁就赢。Token 经济学从优化变成了工程指标。</li>
+      <li style="margin-bottom: 12px;"><strong style="color:#e6edf3;">4. 多 Agent 编排从概念走向产品</strong><br>ruflo、multica、orca 把「单人 CLI → 小队协作」推到前台。任务分配、进度追踪、技能复利成为标配。</li>
+      <li style="margin-bottom: 12px;"><strong style="color:#e6edf3;">5. 本地化与开源替代浪潮</strong><br>Ollama、vLLM、apple/container、OpenCode——越来越多开发者选择本地跑模型、开源替代闭源工具。隐私、成本、自由度三大驱动力持续。</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>数据来源：GitHub Trending 月度榜单、掘金、CSDN、火山引擎/百度开发者社区等技术媒体盘点</p>
+    <p>Star 数据为文章发布时的统计值，实际数字可能已有增长 · 整理时间：2026年7月</p>
+    <p style="margin-top:12px;">注意：商用或许可边界请以各仓库 License、免责声明与官方文档为准</p>
+  </div>
+
+</div>
+
+</body>
+</html>
